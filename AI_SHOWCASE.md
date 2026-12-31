@@ -16,14 +16,14 @@ Committed IDE configuration:
 - [`.idea/runConfigurations/Node_V8_Profile_Soak.run.xml`](./.idea/runConfigurations/Node_V8_Profile_Soak.run.xml) — runs the 5,000-match headless soak (`scripts/profile-booth-soak.ts`).
 
 ## Verified Engineering Metrics (`2026-12-31`)
-- **Typecheck & Bundle:** `tsc --noEmit` (`0` errors), `esbuild` → `public/app.js` (`136.3 kb`).
+- **Typecheck & Bundle:** `tsc --noEmit` (`0` errors), `esbuild` → `public/app.js` (`136.9 kb`).
 - **Headless Unit & Soak Suite (`tests/bellhop-soak.test.ts`):** `9/9 PASS`
   - **1,000-match twin-shaft symmetry:** `p1=500 / p2=498 / draw=2` (**`p0Share=0.5010`**, `0.10%` side bias).
   - **50-seed mirror-identical AI ties:** `0` score diff across all 50 seeds.
   - **AI tier monotonicity:** `rookie` avg `$11,949` < `ace` avg `$14,784` (`60/60`) < `master` avg `$18,406` (`60/60`).
   - **Deterministic Ghost Replay:** `0` drift on score, deliveries, and perfect landings.
 - **5,000-match V8 Soak (`scripts/profile-booth-soak.ts`):** `18,005,000` ticks in **`8,931.4 ms`** (`~2.02M ticks/s`, `~0.50 µs/tick`), `p1=2467 / p2=2516 / draw=17`, **`p0Share=0.4951`**.
-- **Blind Readability Check (`agy:gemini-4-neon-high`, `n=2`):** **`4/5 (4-4)`** readability, **`1/5`** generic AI art appearance.
+- **Automated Blind Visual Readability Check (`n=2`):** readability **`4/5` (`4-4`)**, pixel art consistency `3/5` (`3-3`), generic AI-art appearance **`1/5` (`1-1`)**.
 
 ## WebStorm + Junie Session Evidence
 - `[OWNER: INSERT WEBSTORM V8 FLAMEGRAPH SCREENSHOT]`

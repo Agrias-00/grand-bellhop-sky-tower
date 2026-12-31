@@ -3807,22 +3807,32 @@ window.__BELLHOP__ = {
     finished: match.finished,
     winner: match.winner,
     tick: match.tick,
+    remainingSec: Math.max(0, BOOTH_BLITZ_SECONDS - match.left.elapsed),
+    floorYs: [1, 2, 3, 4, 5].map((f) => floorY(f)),
     verdictVisible: !verdictOverlay.hidden,
     lastGrade,
     left: {
       score: match.left.score,
       y: match.left.cab.y,
+      vy: match.left.cab.vy,
+      jammed: match.left.cab.jammed,
       deliveries: match.left.deliveries,
       perfectLandings: match.left.perfectLandings,
       walkouts: match.left.walkouts,
-      holding: match.left.holding
+      holding: match.left.holding,
+      waitingFloors: match.left.waiting.map((g) => g.floor),
+      dropFloors: match.left.cab.passengers.map((p) => p.dest)
     },
     right: {
       score: match.right.score,
       y: match.right.cab.y,
+      vy: match.right.cab.vy,
+      jammed: match.right.cab.jammed,
       deliveries: match.right.deliveries,
       perfectLandings: match.right.perfectLandings,
-      walkouts: match.right.walkouts
+      walkouts: match.right.walkouts,
+      waitingFloors: match.right.waiting.map((g) => g.floor),
+      dropFloors: match.right.cab.passengers.map((p) => p.dest)
     }
   })
 };
