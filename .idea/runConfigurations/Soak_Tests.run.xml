@@ -1,0 +1,5 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Soak_Tests" type="NodeJSConfigurationType" factoryName="Node.js" node-parameters="--test tests/bellhop-soak.test.ts" working-dir="$PROJECT_DIR$">
+    <method v="2" />
+  </configuration>
+</component>

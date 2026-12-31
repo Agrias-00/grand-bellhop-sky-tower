@@ -1,0 +1,22 @@
+{
+  "name": "grand-bellhop-sky-tower",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://agrias-00.github.io/grand-bellhop-sky-tower/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Agrias-00/grand-bellhop-sky-tower.git"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/bellhop-soak.test.ts",
+    "test:e2e": "node --test tests/bellhop-e2e.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "profile:soak": "node scripts/profile-booth-soak.ts",
+    "build": "esbuild src/main.ts --bundle --format=esm --outfile=public/app.js"
+  }
+}

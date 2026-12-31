@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en" data-theme="sky">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b2545" />
+    <title>GRAND BELLHOP: SKY TOWER — Cloud9 x JetBrains Booth Mini-Game</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <strong>GRAND BELLHOP</strong>
+        <span class="brand-sub">SKY TOWER</span>
+      </div>
+
+      <nav class="mode-strip" aria-label="Game modes">
+        <button id="mode-bot" type="button" class="pill-btn" aria-pressed="true">Solo vs Bot</button>
+        <button id="mode-duo" type="button" class="pill-btn" aria-pressed="false">2P Booth Duel</button>
+        <button id="mode-ghost" type="button" class="pill-btn" aria-pressed="false">Solo vs #1 Ghost</button>
+        <button id="mode-classic" type="button" class="pill-btn" aria-pressed="false">Classic Shift</button>
+      </nav>
+
+      <div class="util-strip">
+        <button id="btn-rival" type="button" class="util-btn">Rival: ACE PORTER</button>
+        <button id="btn-theme" type="button" class="util-btn">Theme: Sky Tower</button>
+        <button id="btn-sound" type="button" class="util-btn">Sound: On</button>
+        <button id="btn-play" type="button" class="cta-btn">Play Now</button>
+        <span id="badge-offline" class="offline-pill">SW INIT</span>
+      </div>
+    </header>
+
+    <main id="booth-stage" class="booth-stage">
+      <section class="shaft-col" aria-label="Player 1 elevator shaft">
+        <div class="shaft-head">
+          <span id="role-left-title" class="role-badge p1">P1 · SKY</span>
+          <span class="cue-text">HOLD=UP · RELEASE=DING · TAP=BELL</span>
+        </div>
+        <canvas
+          id="canvas-left"
+          width="360"
+          height="640"
+          class="shaft-canvas"
+          aria-label="Left player pixel elevator canvas"
+        ></canvas>
+        <button id="pad-p1" type="button" class="hold-pad p1-pad">P1 · HOLD [SPACE / A]</button>
+      </section>
+
+      <section class="center-col" aria-label="Match scoreboard and booth controls">
+        <div id="attract-bar" class="attract-bar">
+          <span class="attract-tag">BOOTH ATTRACT</span>
+          <p class="attract-copy">Live AI preview racing synced manifests. Jump in anytime.</p>
+          <button id="btn-attract-play" type="button" class="cta-btn wide">TAKE OVER · [SPACE]</button>
+        </div>
+
+        <div id="duel-panel" class="card">
+          <div class="clock-wrap">
+            <div id="clock-readout" class="clock-readout">60.0s</div>
+            <div id="phase-badge" class="phase-badge">LIVE ATTRACT DEMO</div>
+          </div>
+
+          <div class="tug-head">
+            <span id="tug-left-label" class="tug-score p1-text">$0</span>
+            <span id="tug-delta" class="tug-delta">TIED</span>
+            <span id="tug-right-label" class="tug-score p2-text">$0</span>
+          </div>
+          <div class="tug-track" role="img" aria-label="Live tip score comparison bar">
+            <div id="tug-left-fill" class="tug-fill-l" style="width: 50%"></div>
+            <div id="tug-right-fill" class="tug-fill-r" style="width: 50%"></div>
+          </div>
+
+          <table class="mini-stats">
+            <thead>
+              <tr>
+                <th id="stats-left-title">AI-1</th>
+                <th>Stat</th>
+                <th id="stats-right-title">AI-2</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td id="stat-vip-l">0</td><th>VIPs</th><td id="stat-vip-r">0</td></tr>
+              <tr><td id="stat-perf-l">0</td><th>Perfects</th><td id="stat-perf-r">0</td></tr>
+              <tr><td id="stat-combo-l">0x</td><th>Streak</th><td id="stat-combo-r">0x</td></tr>
+              <tr><td id="stat-miss-l">0</td><th>Walkouts</th><td id="stat-miss-r">0</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="classic-note" class="card" hidden>
+          <h2 class="card-title">CLASSIC 1968 SHIFT</h2>
+          <p class="classic-copy">Keep every VIP smiling from 8 PM until 6 AM sunrise. Spend tips between shifts on upgrades.</p>
+          <ul class="classic-keys">
+            <li><strong>HOLD</strong> Space / A / Shaft → Hoist up</li>
+            <li><strong>RELEASE</strong> on Gold band → PERFECT DING!</li>
+            <li><strong>TAP</strong> while parked → Clear luggage jam</li>
+          </ul>
+        </div>
+
+        <div class="card lb-card">
+          <div class="lb-head">
+            <h2 class="card-title">TOP-5 BOOTH BOARD</h2>
+            <span id="streak-chip" class="streak-chip" hidden>Streak: 0</span>
+          </div>
+          <div id="ghost-chip" class="ghost-chip">#1 Ghost: SKY ($0)</div>
+          <div class="lb-scroll" tabindex="0" role="region" aria-label="Booth leaderboard">
+            <ol id="leaderboard-list" class="lb-list"></ol>
+          </div>
+        </div>
+
+        <p class="ip-foot">Original characters · Not endorsed by Riot Games</p>
+      </section>
+
+      <section id="col-right" class="shaft-col" aria-label="Opponent elevator shaft">
+        <div class="shaft-head">
+          <span id="role-right-title" class="role-badge p2">BOT · ACE</span>
+          <span class="cue-text">SAME SEED · 60 HZ SYNC</span>
+        </div>
+        <canvas
+          id="canvas-right"
+          width="360"
+          height="640"
+          class="shaft-canvas"
+          aria-label="Right opponent pixel elevator canvas"
+        ></canvas>
+        <button id="pad-p2" type="button" class="hold-pad p2-pad bot-dimmed" disabled>
+          <span id="label-p2">BOT · ACE PORTER</span>
+        </button>
+      </section>
+    </main>
+
+    <div id="verdict-overlay" class="verdict-overlay" role="dialog" aria-modal="true" aria-labelledby="verdict-headline" hidden>
+      <div class="verdict-card">
+        <div class="verdict-kicker">MATCH COMPLETE · 60S BLITZ</div>
+        <div id="verdict-grade-badge" class="verdict-grade-badge">RANK S · SKY TOWER MVP</div>
+        <canvas id="verdict-ceremony" width="360" height="96" class="verdict-ceremony" aria-label="Match grade trophy ceremony"></canvas>
+        <h1 id="verdict-headline" class="verdict-headline">P1 WINS!</h1>
+        <p id="verdict-sub" class="verdict-sub">P1 $0 vs BOT $0</p>
+        <p id="verdict-stats" class="verdict-stats"></p>
+        <div id="verdict-streak" class="verdict-streak" hidden>3-WIN STREAK — ROTATE BOOTH LINE</div>
+
+        <div id="initials-block" class="initials-block" hidden>
+          <label for="initials-input" class="initials-label">Save Top-10 Initials</label>
+          <div class="initials-row">
+            <input id="initials-input" type="text" maxlength="3" autocomplete="off" value="SKY" aria-label="Three character arcade initials" />
+            <button id="btn-save-score" type="button" class="cta-btn">Save Score</button>
+          </div>
+          <p id="initials-hint" class="initials-hint"></p>
+        </div>
+
+        <div class="verdict-actions">
+          <button id="btn-rematch" type="button" class="cta-btn">Rematch [SPACE]</button>
+          <button id="btn-download-card" type="button" class="util-btn">Download PNG Card</button>
+          <button id="btn-to-attract" type="button" class="util-btn">Back to Attract</button>
+        </div>
+        <p class="ip-foot">Original characters · Not endorsed by Riot Games</p>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

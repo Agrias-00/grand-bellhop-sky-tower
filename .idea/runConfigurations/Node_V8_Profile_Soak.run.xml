@@ -1,0 +1,5 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Node_V8_Profile_Soak" type="NodeJSConfigurationType" factoryName="Node.js" path-to-js-file="scripts/profile-booth-soak.ts" working-dir="$PROJECT_DIR$">
+    <method v="2" />
+  </configuration>
+</component>

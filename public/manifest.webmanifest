@@ -1,0 +1,18 @@
+{
+  "name": "GRAND BELLHOP: SKY TOWER",
+  "short_name": "SkyBellhop",
+  "description": "16:9 twin-shaft one-button pixel elevator arcade for live esports booths.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#061325",
+  "theme_color": "#0b2545",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
